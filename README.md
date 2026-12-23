@@ -1,55 +1,38 @@
 # La Paz Sí Pasa
 
-Sitio público de [lapazsipasa.com](https://lapazsipasa.com), hecho en WordPress
-con un tema de bloques (FSE) propio, `lapaz`. Desde el 9 de noviembre de 2026
-WordPress sirve el sitio completo: el contenido y las secciones se editan desde
-el editor de WordPress.
+**[lapazsipasa.com](https://lapazsipasa.com)** cuenta, con fotos, voces y videos, cómo avanza la paz en los territorios de Colombia. Es un sitio del Fondo Colombia en Paz.
 
-Antes el sitio era Astro con WordPress headless. Ese código sigue en el
-repositorio (`apps/frontend/`, `compose.prod.yaml`) como respaldo, hasta que se
-retire.
+Aquí se guarda todo lo que hace funcionar el sitio: su diseño, su código y sus guías.
 
-## Estructura
+## Qué hay en el sitio
 
-```text
-apps/wordpress/themes/lapaz/  tema de bloques: theme.json, plantillas, bloques
-apps/wordpress/scf-json/      tipos de contenido y campos (SCF), compartidos con el headless
-apps/wp-fse/scf-json/         tipos y campos solo del sitio FSE (boletín, productor, historia)
-apps/wp-fse/                  WordPress del sitio: Dockerfile, compose, mu-plugins,
-                              scripts (lapaz-setup, lapaz-importar) y pruebas
-apps/frontend/                Astro del sitio anterior (headless)
-compose.prod.yaml             despliegue del sitio anterior
-wiki/                         estado, decisiones y guías del proyecto
-```
+- **Inicio:** retratos de personas de los territorios, las subcuentas del Fondo, noticias y videos.
+- **[Proyectos destacados](https://lapazsipasa.com/proyectos-destacados/):** PaisSana en cifras, un mapa por regiones, relatos para escuchar y las ferias donde han estado los productores.
+- **[Productores](https://lapazsipasa.com/productores/):** un catálogo para encontrar organizaciones por nombre, departamento o tipo de producto.
+- **[Boletín](https://lapazsipasa.com/boletin/):** las ediciones de *Caminos de Transformación*.
+- **[Historias](https://lapazsipasa.com/historias/):** cada mes, la historia de una organización productora.
 
-## Desarrollo local
+## Quiero cambiar algo del sitio
 
-```sh
-cd apps/wp-fse
-cp .env.example .env        # completar contraseñas y WP_ADMIN_EMAIL
-docker compose up -d --build
-docker compose exec -u www-data cms lapaz-setup --seed
-```
+Para publicar una noticia, cambiar una foto o sacar una nueva edición del boletín no necesitas tocar nada de este repositorio. Todo eso se hace en WordPress, con tu usuario, y se ve en el sitio en cuanto lo publicas.
 
-WordPress queda en http://localhost:8090. `lapaz-setup --seed` activa el tema, SCF y The SEO Framework,
-crea la portada y el menú y carga el contenido de ejemplo.
+Hay un manual para cada tipo de contenido, con imágenes que muestran qué cambia cada campo:
 
-## Verificación
+- Dentro de WordPress, en la caja **Ayuda** que aparece al editar.
+- Aquí mismo, en la [carpeta de manuales](apps/wp-fse/manuales/). Si es tu primera vez, empieza por el [manual general](apps/wp-fse/manuales/general.pdf).
 
-```sh
-apps/wp-fse/bin/check
-```
+## Algo no funciona
 
-`bin/check` corre PHPCS, PHPStan, Stylelint, ESLint, la validación de esquemas
-y plantillas, ShellCheck, Hadolint y Semgrep. Las pruebas e2e están en
-`apps/wp-fse/tests/e2e/`. CI corre lo mismo en `.github/workflows/wp-fse.yml`.
+Escríbele al equipo técnico del sitio y cuéntale en qué página estabas, qué querías hacer y qué pasó. Una captura de pantalla ayuda mucho.
 
-## Despliegue
+Este repositorio es público: no escribas aquí contraseñas ni datos personales.
 
-Dokploy, con el compose `apps/wp-fse/compose.yaml` y la rama `main`. El tema, los
-plugins y los mu-plugins van dentro de la imagen, así que para actualizar el
-sitio basta con hacer push y desplegar. Las credenciales se configuran en el
-panel de Dokploy, nunca en Git.
+## Para el equipo técnico
 
-La guía completa (variables, primer arranque, importación de contenido y
-operación) está en [`wiki/despliegue-fse.md`](wiki/despliegue-fse.md).
+El sitio es un WordPress con un tema propio. Lo necesario para trabajar en él está en estas guías:
+
+- [Cómo está el proyecto](wiki/index.md): estado, estructura y decisiones.
+- [Cómo instalarlo en tu computador](AGENTS.md#comandos) y [cómo trabajamos](wiki/entorno-desarrollo.md).
+- [Cómo publicar cambios](wiki/despliegue-fse.md).
+
+La carpeta `apps/frontend/` es de la versión anterior del sitio. Se conserva como respaldo y ya no está en uso.
