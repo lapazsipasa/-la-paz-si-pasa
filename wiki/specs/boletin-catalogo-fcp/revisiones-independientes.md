@@ -385,9 +385,9 @@ Solo lo puede hacer William, o el Fondo en su caso. Nada de esto se resuelve en 
 - `WP_ADMIN_USER` distinto de `admin` en producción y en CI (R7).
 - Cerrar `wp-cron.php` con `DISABLE_WP_CRON` y un disparador externo (R7).
 - **Hecho el 2026-11-26** (PR #5, squash `aa1461a`): CSP activa en producción, 0 violaciones a 360 y 1440 px. Antes: pasar CSP a modo activo tras confirmar cero violaciones en staging o producción con Plyr/YouTube (R7, R9). Dev salió limpio el 2026-11-23 (`cf74458`), incluido el video de YouTube; producción también, en 7 rutas el 2026-11-23.
-- Fijar imágenes Docker por digest (hoy `mariadb:11.8` y `wordpress:7.1.3-php8.3-apache` por etiqueta) (R7, R9).
+- Fijar imágenes Docker por digest (hoy `mariadb:11.8` y `wordpress:7.1.5-php8.3-apache` por etiqueta) (R7, R9).
 - Cambiar el propietario del código en el contenedor a `root:www-data` (R7).
-- Integración de The SEO Framework (`autodescription` 5.2.1): visto bueno a `og:locale` `es_CO` (forzado en `inc/seo-tsf.php`) y a `og:title` sin sufijo (valor de fábrica, según [seo-plugin](seo-plugin.md)). La traducción `es_CO` ya va horneada en el `Dockerfile` (`2f13b6b`) (R16).
+- Integración de The SEO Framework (`autodescription` 5.2.3): visto bueno a `og:locale` `es_CO` (forzado en `inc/seo-tsf.php`) y a `og:title` sin sufijo (valor de fábrica, según [seo-plugin](seo-plugin.md)). La traducción `es_CO` ya va horneada en el `Dockerfile` (`2f13b6b`) (R16).
 - `memory_limit` frente al tope de 512 MB: subir el contenedor o bajar el límite (R9).
 - Confirmar que el menú principal lo cambia solo un administrador (R5).
 - Decisiones D1 a D7 de la [revisión de SEO](revision-seo-enlaces.md#5-decisiones-para-william) (filtros y canónicas, listado de historias, datos estructurados, extractos, destinos de programas, política de privacidad y 404 de entradas).

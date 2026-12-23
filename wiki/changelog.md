@@ -2,6 +2,8 @@
 
 Qué cambió, con fecha y PR. Lo reciente arriba.
 
+- **2026-12-23** · README en lenguaje sencillo · PR #7, squash `d008a3d`
+- **2026-12-23** · wiki al día: contenido publicado, Analytics en GTM, catálogo visible, dominios y pendientes · [updates](updates.md)
 - **2026-11-26** · cierre del alcance: sitio entregado; catálogo con 316 productores publicados y 0 en borrador (decisión de William) · [updates](updates.md)
 - **2026-11-26** · CSP activa (en lugar de solo informe) y Google Tag Manager `GTM-N5CHW4QZ`, solo en el sitio público de producción · PR #5, squash `aa1461a` · [despliegue](despliegue-fse.md#csp-y-google-tag-manager)
 - **2026-11-26** · WordPress 7.1.5, Secure Custom Fields 6.9.10 y The SEO Framework 5.2.3 (imagen con sha256 fijo) · PR #4, squash `42226cb`. El núcleo vive en el volumen: en producción hizo falta `wp core update --version=7.1.5 --minor` y `wp core update-db` tras el deploy. Staging y dev ya estaban en 7.1.5

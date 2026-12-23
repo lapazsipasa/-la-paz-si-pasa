@@ -123,8 +123,8 @@ Evidencia: commits de la rama (`git log lapazsipasa/main..HEAD`). Lo que no tien
 | 5 | Seed: 316 productores, edición 02, historia de Asocafé | hecha | `69ae2a0` | Carga por secciones en staging (ver [despliegue](../despliegue-fse.md#despliegue-de-boletín-y-catálogo-paissana)) |
 | 6 | Pruebas: suites e2e `boletin`, `catalogo`, `historia`, `navegacion`, `rest`; CI | en rama; en verde el 2026-11-20 (`seguridad` 64 de 64 con la imagen reconstruida) | `c710ccf`, `cd68174`, `afa96b4`, `239dcc9`, `9bb6c80`, `e78e2f1`, `35b50b3` | Cerrar `bin/check`, `seguridad.mjs` (con la imagen reconstruida) y `seo.mjs`; ver [revisión 8](boletin-catalogo-fcp/revisiones-independientes.md#8-pruebas-automáticas) |
 | 7 | Revisión independiente (AGY) | 23 revisiones y 4 tareas de redacción; la 28 en curso | `667cf01`, `e6eb811`, `e152e69`, `a0c2b63`, `3b2941d`, `ff6445d`, `239dcc9`, `f0f5f67`, `1d87a5b`, `e78e2f1`, `35b50b3` | Ver [revisiones independientes](boletin-catalogo-fcp/revisiones-independientes.md) |
-| 8 | Manual para la persona externa | v3 con láminas emparejadas (13 parejas, 5 capturas) y texto final | `3e08f05` (v1), `2b7fe49` (v2), `0a529d3` y `7bb554f` (v3) | En curso: lectura completa del maquetado (revisión 39). El dueño lo sube a su Drive como documento de Google. Usuario Editor pendiente de datos del Fondo |
-| 9 | PR, staging, merge, deploy, seed en producción y usuario Editor | PR, merge, deploy y seed de boletín e historia hechos (2026-11-23) | `a0c3802` | Seed de productores y publicación del catálogo (espera al Fondo); usuario Editor: TODO: verificar |
+| 8 | Manual para la persona externa | v3 con láminas emparejadas (13 parejas, 5 capturas) y texto final | `3e08f05` (v1), `2b7fe49` (v2), `0a529d3` y `7bb554f` (v3) | Entregado el 2026-11-26: 11 PDF, también en wp-admin (PR #3) |
+| 9 | PR, staging, merge, deploy, seed en producción y usuario Editor | PR, merge, deploy y seed hechos (2026-11-23); 316 productores publicados (2026-11-26) | `a0c3802` | usuario Editor: TODO: verificar |
 
 Extras de la rama, fuera de la lista original:
 
@@ -165,7 +165,7 @@ Nada de esto ni de lo anterior sale a producción hasta que William lo apruebe: 
 
 1. Rama `feat/boletin-catalogo-fcp`, creada desde `feat/wordpress-fse`. Lleva 34 commits sobre `lapazsipasa/main` (a 2026-11-20).
 2. Un commit por etapa. Push a `lapazsipasa` (`lapazsipasa/-la-paz-si-pasa`, cuenta del cliente, de la que sale producción; `kashipu` es colaborador con escritura, sin admin). `origin` (`kashipu/la-paz-si-pasa`) es la copia personal de William.
-3. PR contra `main` con enlace a esta spec. Revisión del Fondo en staging (`st.lapazsipasa.com`, TODO: confirmar que está arriba).
+3. PR contra `main` con enlace a esta spec. Revisión del Fondo en staging (`st.lapazsipasa.com` aún no está asociado al servicio, 2026-12-23).
 4. Squash merge con `bin/check` en verde y aprobación de William. Dokploy despliega `main`.
 5. Después del deploy, en producción: correr `lapaz-setup` y el seed (carga los productores, la edición 02 y la historia) y crear el usuario Editor. El seed viaja con git, pero hay que correrlo: el deploy no carga contenido solo.
 

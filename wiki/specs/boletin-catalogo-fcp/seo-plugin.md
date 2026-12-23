@@ -1,6 +1,6 @@
 # SEO editable por el equipo: The SEO Framework
 
-**Estado: implementado en la rama `feat/boletin-catalogo-fcp` (commit `2f13b6b`; sin desplegar).** Verificado en el sitio local reconstruido: `autodescription` 5.2.1 activo, caja «Ajustes de SEO» en español (`es_CO`), `/sitemap.xml` 200 con 5 URLs y `/wp-sitemap.xml` 301 → `/sitemap.xml`. Suites `seo.mjs` (280) y `navegacion.mjs` (181) en verde en la última corrida (2026-11-20); la corrida final de todas las suites sigue pendiente.
+**Estado: implementado en la rama `feat/boletin-catalogo-fcp` (commit `2f13b6b`), en producción desde el 2026-11-23 y en la versión 5.2.3 desde el 2026-11-26. Lo de abajo se escribió con la 5.2.1.** Verificado en el sitio local reconstruido: `autodescription` 5.2.1 activo, caja «Ajustes de SEO» en español (`es_CO`), `/sitemap.xml` 200 con 5 URLs y `/wp-sitemap.xml` 301 → `/sitemap.xml`. Suites `seo.mjs` (280) y `navegacion.mjs` (181) en verde en la última corrida (2026-11-20); la corrida final de todas las suites sigue pendiente.
 
 Contexto: [decisiones](../../decisions/boletin-catalogo-fcp.md) y la auditoría [revision-seo-enlaces.md](revision-seo-enlaces.md). Hoy el SEO lo hace el tema (`inc/seo.php`, `inc/guia-estilos.php`) y quien edita solo puede cambiar el extracto de las páginas.
 

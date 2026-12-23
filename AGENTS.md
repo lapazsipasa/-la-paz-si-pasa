@@ -34,7 +34,7 @@ docker run --rm -v "$PWD/../..":/app -w /app/apps/wp-fse composer:2 sh -c "compo
 - Los componentes solo reciben props de `adapters/contracts/`. Nada de `wp`, `acf` ni `mocks` en `components/`.
 - Cada CPT nuevo: `post_type_<slug>.json` y `group_<slug>.json`. Si lo usan el headless y el FSE, en `apps/wordpress/scf-json/` (la imagen FSE lo copia), en el mismo cambio que el mapper y el adapter. Si es solo del FSE, en `apps/wp-fse/scf-json/`, en el mismo cambio que su bloque.
 - `PUBLIC_SITE_URL` se hornea en el build: debe ser el dominio real.
-- Tras cada deploy, comprobar el CMS (ver README, "Después de cada deploy").
+- Tras cada deploy, comprobar el sitio ([`wiki/despliegue-fse.md`](wiki/despliegue-fse.md#después-del-despliegue-navegador-sin-sesión--consola-devtools), "Después del despliegue").
 - Secretos por entorno, nunca en el repo.
 - Tema FSE: sigue [`wiki/buenas-practicas-wordpress.md`](wiki/buenas-practicas-wordpress.md). Un componente equivale a un bloque. `apps/wp-fse/bin/check` en verde antes de cerrar una etapa o abrir un PR. Nunca se relaja una regla para que pase. Callbacks sobre plugins de terceros: contra su código real y con tipos tolerantes; toda integración de wp-admin en `apps/wp-fse/tests/e2e/admin.mjs`.
 - Despliegue del sitio FSE (Dokploy, servidores, `lapaz-importar`): [`wiki/despliegue-fse.md`](wiki/despliegue-fse.md).

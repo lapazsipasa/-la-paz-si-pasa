@@ -18,7 +18,7 @@ Que los editores de La Paz Sí Pasa puedan editar todo el contenido del sitio de
 
 - Cambios de diseño. El sitio debe verse igual que hoy.
 - Volver editable todo el copy fijo (intro, footer, textos de sección).
-- Tocar el stack headless o Astro mientras dure la prueba. Se retiran en la etapa 8.
+- Tocar el stack headless o Astro mientras dure la prueba. Se retiran en la etapa 9.
 - Interactivity API: el JS existente es vanilla y basta con `viewScript`.
 
 ## Criterios de hecho (de todo el proyecto)
