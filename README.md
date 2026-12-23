@@ -19,13 +19,30 @@ Para publicar una noticia, cambiar una foto o sacar una nueva edición del bolet
 Hay un manual para cada tipo de contenido, con imágenes que muestran qué cambia cada campo:
 
 - Dentro de WordPress, en la caja **Ayuda** que aparece al editar.
-- Aquí mismo, en la [carpeta de manuales](apps/wp-fse/manuales/). Si es tu primera vez, empieza por el [manual general](apps/wp-fse/manuales/general.pdf).
+- Aquí mismo, en la lista de abajo. Si es tu primera vez, empieza por el [manual general](apps/wp-fse/manuales/general.pdf).
+
+| Quiero cambiar… | Manual |
+|---|---|
+| Las páginas Inicio y Proyectos destacados | [Páginas](apps/wp-fse/manuales/paginas.pdf) |
+| Las noticias | [Noticias](apps/wp-fse/manuales/noticias.pdf) |
+| Los retratos de personas | [Retratos](apps/wp-fse/manuales/retratos.pdf) |
+| Los logos de las subcuentas | [Subcuentas](apps/wp-fse/manuales/subcuentas.pdf) |
+| Los videos | [Videos](apps/wp-fse/manuales/videos.pdf) |
+| Los relatos para escuchar | [Relatos sonoros](apps/wp-fse/manuales/relatos-sonoros.pdf) |
+| Las ferias | [Ferias](apps/wp-fse/manuales/ferias.pdf) |
+| El catálogo de productores | [Productores](apps/wp-fse/manuales/productores.pdf) |
+| El boletín | [Boletín](apps/wp-fse/manuales/boletin.pdf) |
+| La historia del mes | [Historia](apps/wp-fse/manuales/historia.pdf) |
 
 ## Algo no funciona
 
 Escríbele al equipo técnico del sitio y cuéntale en qué página estabas, qué querías hacer y qué pasó. Una captura de pantalla ayuda mucho.
 
-Este repositorio es público: no escribas aquí contraseñas ni datos personales.
+## Contraseñas
+
+Este repositorio es público y no guarda contraseñas. Los accesos se entregan aparte, a quien los necesita. No escribas aquí contraseñas ni datos personales, tampoco en los comentarios.
+
+Si olvidaste tu contraseña de WordPress, usa «¿Olvidaste tu contraseña?» en la [pantalla de ingreso](https://lapazsipasa.com/wp-admin/).
 
 ## Para el equipo técnico
 
