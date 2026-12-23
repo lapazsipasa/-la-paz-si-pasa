@@ -105,7 +105,7 @@ No se usan otras pestañas ni worktrees para delegar, salvo que se pida.
 | `wp-block-development`, `wp-block-themes`, `wp-performance`, `wp-wpcli-and-ops`, `wp-project-triage` | `.claude/skills/` (oficiales de WordPress, no versionadas) | reglas actuales de bloques, temas, rendimiento y wp-cli |
 | `project`, `documentador` | globales | flujo de rama → PR → merge y wiki del proyecto |
 | `orca-cli` | global | terminales y paneles de agentes |
-| `wordpress-scf-headless`, `astro-wordpress-headless` | `skills/` del repo | stack headless actual; la segunda se retira en la etapa 8 |
+| `wordpress-scf-headless`, `astro-wordpress-headless` | `skills/` del repo | stack headless actual; la segunda se retira en la etapa 9 |
 
 Para reinstalar las skills de WordPress:
 

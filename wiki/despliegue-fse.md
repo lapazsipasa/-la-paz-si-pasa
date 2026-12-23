@@ -1,6 +1,6 @@
 # Despliegue del sitio FSE en Dokploy
 
-Guía para levantar el sitio de bloques (`apps/wp-fse/`) en el **servidor nuevo** (`<IP_PRODUCCION>`, proyecto «La Paz Si Pasa») como staging, y después pasarlo a producción. El headless sigue funcionando hasta el final ([decisión 7](decisions/wordpress-fse-arquitectura.md#7-el-headless-sigue-en-pie-hasta-el-final)).
+Guía para levantar el sitio de bloques (`apps/wp-fse/`) en el **servidor nuevo** (`<IP_PRODUCCION>`, proyecto «La Paz Si Pasa») como staging, y después pasarlo a producción. Producción corre este sitio desde el 2026-11-09. El headless queda como respaldo, sin tráfico, hasta la limpieza final ([decisión 7](decisions/wordpress-fse-arquitectura.md#7-el-headless-sigue-en-pie-hasta-el-final)).
 
 ## Servidores (2026-11-09)
 
@@ -9,7 +9,7 @@ Los datos reales (IP, paneles, nombres de aplicaciones) están en el registro pr
 | Servidor | Dokploy | Qué corre | DNS |
 |---|---|---|---|
 | Nuevo | `<PANEL_DOKPLOY>` | **Producción en vivo: sitio FSE** (desde 2026-11-09) y staging | `lapazsipasa.com`, `www` y `st` apuntan aquí |
-| Actual (viejo) | `<PANEL_DOKPLOY_RESPALDO>` (`<IP_RESPALDO>`) | headless + Astro desde `kashipu/la-paz-si-pasa` `main`, ya sin tráfico. Respaldo hasta la limpieza final | ninguno |
+| Anterior | `<PANEL_DOKPLOY_RESPALDO>` (`<IP_RESPALDO>`) | headless + Astro desde `kashipu/la-paz-si-pasa` `main`, ya sin tráfico. Respaldo hasta la limpieza final | ninguno |
 
 - **MCP:** uno propio para este proyecto. La key vive en el llavero del equipo y no está en ningún archivo.
 - **Seguridad del panel:** el estado y los pendientes del panel (TLS, puertos, rotación de claves) se llevan en el registro privado de operación.
@@ -21,7 +21,7 @@ Los datos reales (IP, paneles, nombres de aplicaciones) están en el registro pr
 | Servicio | compose `MonoRepo` del entorno `production` (`appName` `<APP_PRODUCCION>`). Es el mismo servicio que corría el headless: se le cambió la ruta, no se creó otro |
 | Origen | `lapazsipasa/-la-paz-si-pasa`, rama `main` (tag `v2.0.0`), ruta `./apps/wp-fse/compose.yaml` |
 | Dominios | `lapazsipasa.com` y `www.lapazsipasa.com` → servicio `cms`, puerto 80, Let's Encrypt. WordPress redirige `www` al dominio principal |
-| Contenido | seed (`lapaz-setup --seed`): 15 retratos, 9 videos, 15 ferias, 23 subcuentas, 0 noticias |
+| Contenido (2026-12-23) | 15 retratos, 9 videos, 15 ferias, 15 audios, 23 subcuentas, 316 productores, 1 boletín, 1 historia; ninguna noticia visible |
 | Caché | WP Super Cache activa (`WP_CACHE=true`) |
 
 **Cómo se hizo (2026-11-09):**
@@ -39,9 +39,9 @@ Los datos reales (IP, paneles, nombres de aplicaciones) están en el registro pr
 - *Environment* quedó con las variables del headless y las del FSE juntas; `WORDPRESS_URL` y `SMTP_PASS` repetidas con valores distintos. Gana la última línea. Borrar el bloque viejo (`PUBLIC_SITE_URL`, `REVALIDATE_SECRET`, el primer `WORDPRESS_URL` y el primer `SMTP_PASS`).
 
 **Pendiente:**
-- `www.lapazsipasa.com`: Redeploy para que Traefik lo cargue y emita su certificado.
+- Hecho: `www.lapazsipasa.com` responde por HTTPS con 301 al dominio principal (comprobado el 2026-12-23).
 - Correo de ACME en Dokploy: poner uno real.
-- `cms.lapazsipasa.com` sigue en el DNS: borrarlo.
+- `cms.lapazsipasa.com` sigue en el DNS y responde 404 (2026-12-23): borrarlo.
 - Limpiar las variables duplicadas. Respaldo programado de la base y de `wordpress_data`: no se hará por ahora (decisión de William, 2026-11-26).
 - Staging a `st.lapazsipasa.com` (ver abajo).
 
@@ -49,11 +49,11 @@ Los datos reales (IP, paneles, nombres de aplicaciones) están en el registro pr
 
 | Dato | Valor |
 |---|---|
-| Servidor | nuevo (`<IP_PRODUCCION>`), proyecto La Paz Si Pasa, **entorno `staging`** (separado del `production`, donde sigue el headless) |
+| Servidor | nuevo (`<IP_PRODUCCION>`), proyecto La Paz Si Pasa, **entorno `staging`** (separado del `production`) |
 | Servicio | compose `FSE` (`appName` `<APP_STAGING>`), rama `main`, `apps/wp-fse/compose.yaml`, despliegue automático apagado |
 | URL | `<URL_STAGING_SSLIP>` (Let's Encrypt; HTTP redirige a HTTPS) |
 | Variables | contraseñas de la base generadas y guardadas en Dokploy (nunca se mostraron), `WP_ENVIRONMENT_TYPE=staging` (noindex), SMTP de Resend, confirmado el 2026-11-26 (llegó un correo real) |
-| Dominio final | `st.lapazsipasa.com` (DNS ya apunta aquí). **Pendiente:** agregar el dominio al servicio `cms`, `WORDPRESS_URL=https://st.lapazsipasa.com`, deploy, `wp search-replace <url sslip> https://st.lapazsipasa.com --all-tables-with-prefix --skip-columns=guid` y borrar el dominio sslip |
+| Dominio final | `st.lapazsipasa.com` (DNS ya apunta aquí; el 2026-12-23 responde 404 y sin certificado válido). **Pendiente:** agregar el dominio al servicio `cms`, `WORDPRESS_URL=https://st.lapazsipasa.com`, deploy, `wp search-replace <url sslip> https://st.lapazsipasa.com --all-tables-with-prefix --skip-columns=guid` y borrar el dominio sslip |
 
 **Contenido (ya no aplica: el headless de este servidor pasó a ser producción FSE):** como el headless corre en el mismo servidor, se copia de contenedor a contenedor con `apps/wp-fse/bin/migrar-desde-headless.sh`. Se corre por SSH en el servidor. El headless solo se lee.
 
@@ -139,9 +139,9 @@ El headless de producción y el sitio FSE tienen **el mismo modelo de contenido*
 
 ## Despliegue de boletín y catálogo PaisSana
 
-Estado: **desplegado en producción el 2026-11-23** (PR #2, squash `a0c3802` en `main`). Boletín e historia publicados; el catálogo está oculto hasta que el Fondo lo autorice ([publicarlo](#publicar-el-catálogo-cuando-el-fondo-autorice)). Lo que sigue como TODO no se ha comprobado. Contexto: [spec](specs/boletin-catalogo-fcp.md#flujo-de-ramas-y-github).
+Estado: **desplegado en producción el 2026-11-23** (PR #2, squash `a0c3802` en `main`). Boletín, historia y catálogo publicados; el catálogo tiene 316 productores desde el 2026-11-26 ([cómo se publicó](#publicar-el-catálogo-cuando-el-fondo-autorice)). Lo que sigue como TODO no se ha comprobado. Contexto: [spec](specs/boletin-catalogo-fcp.md#flujo-de-ramas-y-github).
 
-Orden: primero staging (`st.lapazsipasa.com`, TODO: confirmar que está arriba), después producción. El 2026-11-23 se ensayó la secuencia en staging con una copia de la base de producción y luego se hizo en producción. Todos los comandos se corren en la terminal del servicio `cms` en Dokploy como `www-data` (`su www-data -s /bin/bash -c '…'`).
+Orden: primero staging (en su URL provisional: `st.lapazsipasa.com` aún no está asociado), después producción. El 2026-11-23 se ensayó la secuencia en staging con una copia de la base de producción y luego se hizo en producción. Todos los comandos se corren en la terminal del servicio `cms` en Dokploy como `www-data` (`su www-data -s /bin/bash -c '…'`).
 
 Pendientes de decisión, servidor y staging: [revisiones independientes](specs/boletin-catalogo-fcp/revisiones-independientes.md#pendiente-de-decisión-o-de-acceso-al-servidor). Rutas nuevas: catálogo en `/productores/`, historias en `/historias/<slug>/` (con archivo en `/historias/`); `/paissana/` no existe ([decisión del 2026-11-20](navegacion.md#ajuste-del-2026-11-20-url-propias-para-productores-e-historias)).
 
@@ -174,7 +174,7 @@ Pendientes de decisión, servidor y staging: [revisiones independientes](specs/b
    ```
    Qué hace `apps/wp-fse/docker/lapaz-setup`:
    - si se pasa `--seed` en producción sobre un sitio ya instalado, lo rechaza antes de cambiar nada (salvo `--forzar-seed`), y rechaza las opciones desconocidas;
-   - activa The SEO Framework (`autodescription` 5.2.1) de forma tolerante (si falla, avisa y el tema usa el SEO de respaldo en `inc/seo.php`); una sola vez (`lapaz_seo_configurado`) aplica los ajustes iniciales y migra el extracto de las páginas a `_genesis_description`;
+   - activa The SEO Framework (`autodescription` 5.2.3) de forma tolerante (si falla, avisa y el tema usa el SEO de respaldo en `inc/seo.php`); una sola vez (`lapaz_seo_configurado`) aplica los ajustes iniciales y migra el extracto de las páginas a `_genesis_description`;
    - crea la página `productores` («Productores PaisSana»); si existe `paissana`, la renombra conservando su ID y la deja publicada; si existen ambas, avisa y no borra ninguna;
    - migra el menú Principal solo si sigue siendo el de fábrica; si el editor lo cambió, imprime aviso y no lo toca (ajustarlo luego en *Editor del sitio → Navegación*: Lo que hacemos, Actualidad, Proyectos destacados como enlace de página, Boletín);
    - aplica las reglas de enlaces (`rewrite structure --hard`);
@@ -184,7 +184,7 @@ Pendientes de decisión, servidor y staging: [revisiones independientes](specs/b
    ```bash
    su www-data -s /bin/bash -c 'wp --path=/var/www/html eval "foreach (glob(WP_CONTENT_DIR . \"/scf-json-lapaz/group_*.json\") as \$f) { acf_import_field_group(json_decode(file_get_contents(\$f), true)); }"'
    ```
-8. **Carga inicial por secciones.** Solo estas tres, en este orden (cada una es idempotente por título; no usar `lapaz-setup --seed` en producción). El 2026-11-23 se corrieron `boletines` e `historias`; `productores` se omite hasta que el Fondo autorice el catálogo:
+8. **Carga inicial por secciones.** Solo estas tres, en este orden (cada una es idempotente por título; no usar `lapaz-setup --seed` en producción). El 2026-11-23 se corrieron `boletines` e `historias`; `productores` se corrió después, ese mismo día:
    ```bash
    su www-data -s /bin/bash -c 'SEED_SOLO=productores wp --path=/var/www/html eval-file /opt/seed/seed.php'
    su www-data -s /bin/bash -c 'SEED_SOLO=boletines wp --path=/var/www/html eval-file /opt/seed/seed.php'
@@ -203,19 +203,19 @@ Pendientes de decisión, servidor y staging: [revisiones independientes](specs/b
 
 ### Después del despliegue (navegador sin sesión + consola DevTools)
 
-11. **Verificar conteos** (esperado: `productor: 316` cuando se cargue el catálogo, `boletin: 1`, `historia: 1`, y los conteos del paso 4 sin cambios). Resultado del 2026-11-23: `productor: 0`, el resto como se esperaba:
+11. **Verificar conteos** (esperado: `productor: 316` cuando se cargue el catálogo, `boletin: 1`, `historia: 1`, y los conteos del paso 4 sin cambios). Resultado del 2026-11-23, antes de cargar el catálogo: `productor: 0`, el resto como se esperaba. Hoy son 316:
     ```bash
     su www-data -s /bin/bash -c 'for t in productor boletin historia retrato video feria audio_relato subcuenta noticia; do echo "$t: $(wp --path=/var/www/html post list --post_type=$t --post_status=publish --format=count)"; done'
     ```
-12. **Rutas:** HTTP 200 en `/`, `/proyectos-destacados/`, `/productores/`, `/historias/`, `/historias/asocafe/`, `/boletin/` y `/boletin/edicion-02/`; HTTP 404 en `/paissana/` y `/guia-de-estilos/`. Comprobado el 2026-11-23 en producción: todo igual, salvo `/productores/`, que da 404 mientras la página esté en borrador.
+12. **Rutas:** HTTP 200 en `/`, `/proyectos-destacados/`, `/productores/`, `/historias/`, `/historias/asocafe/`, `/boletin/` y `/boletin/edicion-02/`; HTTP 404 en `/paissana/` y `/guia-de-estilos/`. Comprobado el 2026-11-23 en producción: todo igual, salvo `/productores/`, que daba 404 con la página en borrador. El 2026-12-23 responde 200.
 13. **API y archivos sensibles:** HTTP 401 sin sesión en `/wp-json/wp/v2/users` y `/wp-json/wp/v2/productor`; HTTP 403 en `/xmlrpc.php`, `/readme.html`, `/wp-content/debug.log` y sin listado en `/wp-content/uploads/`. Comprobado el 2026-11-23 en producción.
-14. **Cabeceras y consola:** sin `X-Powered-By`; `Strict-Transport-Security` solo en HTTPS; `Content-Security-Policy` completa en frontend y solo la mínima en `/wp-login.php` y `/wp-admin/` (ver [CSP](#csp-y-google-tag-manager)); consola sin violaciones CSP en `/`, `/proyectos-destacados/` (reproduciendo video de YouTube y audio) y `/productores/`. En dev salió limpio el 2026-11-23 (desplegado con `cf74458`, en 360 y 1440 px), con el video de YouTube de Plyr reproduciéndose. Comprobado en producción el 2026-11-23: 0 violaciones en 7 rutas a 360 y 1440 px, con Plyr reproduciendo YouTube. Desde la rama `feat/csp-activa` la CSP es activa (bloquea).
+14. **Cabeceras y consola:** sin `X-Powered-By`; `Strict-Transport-Security` solo en HTTPS; `Content-Security-Policy` completa en frontend y solo la mínima en `/wp-login.php` y `/wp-admin/` (ver [CSP](#csp-y-google-tag-manager)); consola sin violaciones CSP en `/`, `/proyectos-destacados/` (reproduciendo video de YouTube y audio) y `/productores/`. En dev salió limpio el 2026-11-23 (desplegado con `cf74458`, en 360 y 1440 px), con el video de YouTube de Plyr reproduciéndose. Comprobado en producción el 2026-11-23: 0 violaciones en 7 rutas a 360 y 1440 px, con Plyr reproduciendo YouTube. Desde el PR #5 (2026-11-26) la CSP es activa (bloquea).
 15. **Visual y navegación:** `/` y `/proyectos-destacados/` muestran tarjetas de boletín, historia y banner del catálogo; el menú Principal incluye «Boletín» y marca estado activo.
 16. **Caché:** `/productores/` limpio servido desde caché; `/productores/?buscar=cafe` y `/sitemap.xml` sin cachear; editar un productor de prueba vacía la caché.
 17. **SEO y sitemap (The SEO Framework):**
     - plugin `autodescription` activo y caja **Ajustes de SEO** en español (`es_CO`) al editar una página, boletín o historia;
     - en `/` y rutas nuevas: exactamente **una** `<title>`, **una** `description`, **una** `canonical`, **una** `robots` (**sin `noindex`** en producción) y `og:locale` = `es_CO`;
-    - `/sitemap.xml` responde `200` con páginas, boletines e historias (sin `productor` ni `guia-de-estilos`); `/wp-sitemap.xml` responde `301` → `/sitemap.xml`. Comprobado el 2026-11-23: 4 URL (portada, proyectos destacados, historia y boletín), `robots` indexable y canónica correcta;
+    - `/sitemap.xml` responde `200` con páginas, boletines e historias (sin `productor` ni `guia-de-estilos`); `/wp-sitemap.xml` responde `301` → `/sitemap.xml`. Comprobado el 2026-12-23: 5 URL (portada, productores, proyectos destacados, historia y boletín). El 2026-11-23: `robots` indexable y canónica correcta;
     - **Google Search Console:** reenviar `/sitemap.xml` para reemplazar `/wp-sitemap.xml`.
 18. **Editor y Salud del sitio:** entrar con el usuario Editor (edita boletines, historias, productores y solo *General* + imagen social en **Ajustes de SEO**; no instala plugins ni cambia ajustes ni menú) y revisar *Salud del sitio* (TODO: confirmar en staging si aparece aviso de REST; TODO: confirmar que el Editor no ve el menú *SEO*).
 19. **Limpieza:** tras 24–48 h estables, borrar `/tmp/pre-deploy-boletin-catalogo.sql` del contenedor (conservar la copia externa).
@@ -241,10 +241,9 @@ Pasos para marcha atrás completa (código + base de datos):
 
 ### Publicar el catálogo cuando el Fondo autorice
 
-**Hecho el 2026-11-23** con 300 productores. Las 16 fichas observadas quedaron en borrador (12 con nombre de persona natural y 4 con erratas). Para publicarlas cuando el Fondo autorice o corrija: en WordPress, *Productores → Borradores*, corregir si hace falta y *Publicar*. La caché se vacía sola. Los pasos de abajo quedan como referencia para una carga completa desde cero.
+**Hecho.** El 2026-11-23 se publicaron 300 productores y el 2026-11-26, por decisión de William, las 16 fichas que quedaban en borrador (12 con nombre de persona natural y 4 con erratas). Hoy hay 316 publicados. Para una ficha nueva: en WordPress, *Productores → Añadir*, y *Publicar*; la caché se vacía sola.
 
-
-Estado al 2026-11-23: la página `productores` está en **borrador** (`/productores/` da 404 y no sale en el sitemap), no hay productores cargados y el botón PAISSANA de Proyectos destacados apunta a `#`. Hacerlo solo con la autorización del Fondo (personas con nombre propio y erratas, ver [pendientes del Fondo](specs/boletin-catalogo-fcp/revisiones-independientes.md#pendiente-de-decisión-o-de-acceso-al-servidor)). Como `www-data` en la terminal de `cms`:
+Los pasos de abajo sirven solo para una carga completa desde cero, con la página `productores` en borrador. Pendiente de confirmar con el Fondo: autorización de las 12 personas y erratas (ver [pendientes del Fondo](specs/boletin-catalogo-fcp/revisiones-independientes.md#pendiente-de-decisión-o-de-acceso-al-servidor)). Como `www-data` en la terminal de `cms`:
 
 1. **Respaldo** de la base, como el paso 1 de «Antes del despliegue», con copia fuera del servidor.
 2. **Cargar los productores** (idempotente por título):
@@ -295,4 +294,4 @@ La CSP es **activa**: lo que no está en la lista, el navegador lo bloquea. Vive
 
 Su documentación de CSP dice qué dominios usa. Después: rebuild, deploy y consola del navegador sin violaciones (ver «Después del despliegue», paso 14).
 
-**Google Tag Manager** (`apps/wp-fse/mu-plugins/lapaz-gtm.php`): el contenedor `GTM-N5CHW4QZ` se carga solo con `WP_ENVIRONMENT_TYPE=production`, en el sitio público (nunca en wp-admin, login, staging, dev, local ni pruebas). El arranque del `dataLayer` es un archivo (`assets/js/gtm.js` del tema), no JS en línea. Para cambiar el contenedor, editar `LAPAZ_GTM_ID`; para quitar GTM, borrar `lapaz-gtm.php` y `assets/js/gtm.js` y sacar los dominios de Google de la CSP. Cada etiqueta nueva que se publique en GTM (píxel de Meta, Hotjar, etc.) necesita sus dominios en la CSP o quedará bloqueada. Las etiquetas «HTML personalizado» con JS en línea y las variables «JavaScript personalizado» (piden `'unsafe-eval'`) no funcionan con esta CSP: usar plantillas de la galería de GTM. El modo Vista previa de GTM (Tag Assistant) también necesitaría `tagmanager.google.com` y otros dominios de Google.
+**Google Tag Manager** (`apps/wp-fse/mu-plugins/lapaz-gtm.php`): el contenedor `GTM-N5CHW4QZ` se carga solo con `WP_ENVIRONMENT_TYPE=production`, en el sitio público (nunca en wp-admin, login, staging, dev, local ni pruebas). El arranque del `dataLayer` es un archivo (`assets/js/gtm.js` del tema), no JS en línea. El contenedor (versión 3) publica la etiqueta de Google Analytics 4 `G-QPNGTZ6D5W` (comprobado el 2026-12-23). El sitio no tiene aviso de cookies. Para cambiar el contenedor, editar `LAPAZ_GTM_ID`; para quitar GTM, borrar `lapaz-gtm.php` y `assets/js/gtm.js` y sacar los dominios de Google de la CSP. Cada etiqueta nueva que se publique en GTM (píxel de Meta, Hotjar, etc.) necesita sus dominios en la CSP o quedará bloqueada. Las etiquetas «HTML personalizado» con JS en línea y las variables «JavaScript personalizado» (piden `'unsafe-eval'`) no funcionan con esta CSP: usar plantillas de la galería de GTM. El modo Vista previa de GTM (Tag Assistant) también necesitaría `tagmanager.google.com` y otros dominios de Google.

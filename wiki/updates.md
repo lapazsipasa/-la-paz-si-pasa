@@ -1,5 +1,33 @@
 # Updates
 
+## 2026-12-23 · README nuevo y revisión del estado
+
+**Estado:** entregado y cerrado, sin cambios de código en el sitio desde el 2026-11-26. En producción corre el sitio FSE.
+
+**Hecho hoy:**
+- README en lenguaje sencillo: qué es el sitio, cómo cambiar contenido y dónde están los manuales. Lo técnico queda en `AGENTS.md` y en esta wiki. PR #7 (`d008a3d`).
+- Documento de entrega final para el cliente (módulos, manuales y soporte). Vive fuera del repo.
+- Wiki al día con lo comprobado abajo.
+
+**Comprobado sin sesión (2026-12-23):**
+- 200 en `/`, `/proyectos-destacados/`, `/productores/`, `/boletin/`, `/historias/` y `/sitemap.xml`; 301 de `www` al dominio principal; 401 en `/wp-json/` y 403 en `/xmlrpc.php`.
+- Sitemap con 5 URL: portada, productores, proyectos destacados, historia de Asocafé y boletín Edición 02. CSP activa.
+- Contenido: 15 retratos, 23 subcuentas, 15 audios, 15 ferias, 9 videos, 316 productores, 1 boletín y 1 historia; ninguna noticia visible.
+- El contenedor `GTM-N5CHW4QZ` (versión 3) ya trae la etiqueta GA4 `G-QPNGTZ6D5W`. TODO: verificar en Analytics que llegan visitas.
+- `dev.lapazsipasa.com` responde 200. `st.lapazsipasa.com` tiene DNS, pero responde 404 y sin certificado válido: falta asociar el dominio al servicio de staging.
+- `cms.lapazsipasa.com` sigue en el DNS y responde 404.
+
+**Pendiente, fuera del alcance:**
+- Aviso de cookies (Ley 1581): ya hay etiqueta de Analytics publicada y el sitio no muestra aviso.
+- Reenviar el sitemap en Search Console (William). TODO: verificar si ya se hizo.
+- Dar al cliente su acceso al hosting.
+- Asociar `st.lapazsipasa.com` a staging, o borrar su DNS; borrar el DNS de `cms`.
+- Del Fondo: noticias reales, video de Asocafé, rótulo «Boletín interno», destino de los botones de los dos programas, y confirmar la autorización de las 12 personas y las 4 erratas del catálogo.
+- Respaldos: no hay automáticos, por decisión de William (2026-11-26).
+- Etapa 9 (retirar el headless): solo con aprobación explícita de William.
+
+**Siguiente paso:** ninguno dentro del alcance.
+
 ## 2026-11-26 · cierre del alcance: sitio entregado
 
 **Estado:** entregado y cerrado. Producción sirve el sitio FSE (desde 2026-11-09) con boletín, historia del mes, catálogo con 316 productores publicados, manuales del editor, CSP activa y Google Tag Manager. Detalle por cambio: [changelog](changelog.md).
